@@ -1,0 +1,92 @@
+name: Build FHIR IG
+
+on:
+  push:
+    branches: [vaccines_v2.0]
+  workflow_dispatch:
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Ruby 3.3
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+
+      - name: Install Jekyll and Bundler
+        run: gem install jekyll bundler
+
+      - name: Install SUSHI
+        run: npm install -g fsh-sushi
+
+      - name: Download IG Publisher
+        run: |
+          mkdir -p input-cache
+          curl --fail --location --retry 3 \
+            https://github.com/HL7/fhir-ig-publisher/releases/latest/download/publisher.jar \
+            --output input-cache/publisher.jar
+
+      - name: Run SUSHI
+        run: sushi .
+
+      - name: Run IG Publisher (no internal Jekyll, max heap)
+        env:
+          _JAVA_OPTIONS: "-Xmx7g -XX:+UseG1GC -Dfile.encoding=UTF-8"
+        run: |
+          mkdir -p fakebin
+          printf '#!/bin/sh\necho "Internal Jekyll skipped during Publisher"\nexit 0\n' > fakebin/jekyll
+          chmod +x fakebin/jekyll
+          export PATH="$PWD/fakebin:$PATH"
+
+          java -Xmx7g -XX:+UseG1GC -jar input-cache/publisher.jar -ig ig.ini
+
+      - name: Run Jekyll separately (diagnostic)
+        if: always()
+        timeout-minutes: 60
+        run: |
+          if [ -d temp/pages ]; then
+            CONFIG=$(ls -t /tmp/jekyll-publisher-*.yml 2>/dev/null | head -n 1)
+            cd temp/pages
+            if [ -n "$CONFIG" ]; then
+              jekyll build --safe --source . --config "$CONFIG" \
+                --destination "$GITHUB_WORKSPACE/output" --trace --verbose
+            else
+              jekyll build --safe --source . \
+                --destination "$GITHUB_WORKSPACE/output" --trace --verbose
+            fi
+          else
+            echo "temp/pages does not exist; Jekyll skipped."
+          fi
+
+      - name: Upload IG build results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fhir-ig-build-results
+          path: |
+            output/
+            temp/pages/
+            fsh-generated/
+          if-no-files-found: warn
+          retention-days: 14

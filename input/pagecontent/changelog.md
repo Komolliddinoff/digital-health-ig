@@ -1,3 +1,27 @@
+### In development
+
+#### Added
+
+[DHP purpose of use](ValueSet-dhp-purpose-of-use-vs.html) lists the nine HL7 codes proposed for first-phase access control. [Restricted access](restricted-access.html) describes the planned patient search and handling of hidden clinical records.
+
+[Registry status](ValueSet-registry-status-vs.html) tells whether a patient is registered in a registry, has been deregistered, or has never been registered, using codes from the new local [Registry status](CodeSystem-registry-status-cs.html) code system with Uzbek, Russian and English names.
+
+#### Changed
+
+[Act reason translations](CodeSystem-actreason-cs.html) adds Russian and Uzbek names for `COC`, `HPAYMT` and `CAREMGT`, and gives `DISASTER`, `ETREAT`, `FAMRQT`, `GOV`, `HDIRECT`, `HOPERAT`, `HPRGRP`, `HSYSADMIN`, `PATRQT`, `PWATRNY`, `RECORDMGT` and `TREAT` Uzbek names in place of the English ones.
+
+References to ServiceRequest, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, InventoryItem, Practitioner and PractitionerRole now target their UZ Core profiles.
+
+The [immunization](PlanDefinition-example-uz-core-immunization-plan-definition.html) and [regional screening](PlanDefinition-example-uz-core-regional-screening-plan-definition.html) PlanDefinition examples define the `actor` that their `action.participant.actorId` points to.
+
+#### Breaking changes
+
+[Patient/$relate](OperationDefinition-patient-relate.html) now refuses with an HTTP 4xx or 5xx status and an OperationOutcome, as FHIR R5 requires for a failed operation, instead of HTTP 200 and a Bundle holding only an OperationOutcome with severity `error`. Clients that read the refusal from a 200 response must read the OperationOutcome from the error response. A successful call still answers 200 with the same Bundle.
+
+#### Documentation
+
+The [BiologicallyDerivedProductDispense](StructureDefinition-uz-core-biologicallyderivedproductdispense.html), [Device](StructureDefinition-uz-core-device.html), [InventoryReport](StructureDefinition-uz-core-inventoryreport.html) and [Provenance](StructureDefinition-uz-core-provenance.html) pages and the [Supplies and stock](workflow-supplies.html) workflow link to their CapabilityStatement entries instead of saying the servers do not list them yet, and show how to search InventoryReport.
+
 ### Version 0.15.0
 
 #### Added
