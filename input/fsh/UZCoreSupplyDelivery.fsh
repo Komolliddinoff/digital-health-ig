@@ -103,6 +103,10 @@ Description: "Illustrative central warehouse of a hospital, the sending location
 * status = #active
 * mode = #instance
 * name = "Central warehouse"
+* identifier[unit]
+  * type = LocationKindsCS#Warehouse "Warehouse"
+  * value = "WH-1"
+* type.coding[type] = $sct#257727001 "Warehouse"
 * managingOrganization = Reference(tashkent-diseases-hospital)
 
 

@@ -46,6 +46,8 @@
 
 [Laboratoriya hisobotlari turlari](CodeSystem-lab-report-types-cs.html) ga sanitariya-epidemiologiya xizmati laboratoriyalarining havo namunalarini tekshirish bayonnomasi `lab-rep-152` hamda havo, mikroiqlim va tuproq namunalarini olish dalolatnomalari `lab-rep-153`, `lab-rep-154` va `lab-rep-155` qo'shildi.
 
+[Location kind](CodeSystem-location-kinds-cs.html) ga `Warehouse` kodi, [Location types](ValueSet-location-types-vs.html) ga esa o'zbekcha va ruscha nomlari bilan SNOMED CT `257727001` (ombor) kodi qo'shildi, shunda dori va buyumlar saqlanadigan joyni [UZ Core Location](StructureDefinition-uz-core-location.html) sifatida yuborish mumkin.
+
 [ServiceRequest muolajalari va tekshiruvlari](ValueSet-service-request-code-vs.html) tez tibbiy yordam transportida tashishni buyurish uchun SNOMED CT `715537001` kodini o'z ichiga oladi, uning o'zbekcha va ruscha nomlari [tez tibbiy yordam murojaat turlari to'ldiruvchisida](CodeSystem-encounter-type-ambulance-sct-cs.html) berilgan.
 
 ServiceRequest, Appointment, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, Consent, DocumentReference, InventoryItem, Practitioner, PractitionerRole, QuestionnaireResponse, ResearchStudy, ResearchSubject va Substance havolalari endi ularning UZ Core profillariga yo'naltiriladi.

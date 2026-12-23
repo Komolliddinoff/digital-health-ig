@@ -30,6 +30,8 @@
 
 #### Изменено
 
+[Location kind](CodeSystem-location-kinds-cs.html) дополнен кодом `Warehouse`, а [Location types](ValueSet-location-types-vs.html) - кодом SNOMED CT `257727001` (склад) с узбекским и русским названиями, чтобы место хранения лекарств и изделий можно было передать как [UZ Core Location](StructureDefinition-uz-core-location.html).
+
 [UZ Core Group](StructureDefinition-uz-core-group.html) добавляет расширение [причины исключения](StructureDefinition-group-member-exclusion-reason.html) у `member` с Must Support: система, получающая Group, должна сохранять причину и показывать её вместе с членом группы, как в [примере группы риска](Group-example-cardiovascular-risk-group.html).
 
 [UZ Core Medication](StructureDefinition-uz-core-medication.html) связывает `code` с [классификацией лекарственных средств](ValueSet-medication-classification-vs.html) как extensible вместо required, поэтому препарат без кода INN и без подходящего кода ATC, например высушенные цветки календулы, передаётся с названием в `code.text` и идентификатором реестра.

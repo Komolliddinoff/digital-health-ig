@@ -12,7 +12,7 @@ The only mandatory element this profile adds is a name in Uzbek - the authoritat
 
 
 
-- an identifier - the Soliq tax ID slice and a unit slice (branch, ward, or bed, typed from the location-kinds value set). See [Identifier systems](identifiers.html) for the supported system URIs;
+- an identifier - the Soliq tax ID slice and a unit slice (branch, ward, bed, or warehouse, typed from the location-kinds value set). See [Identifier systems](identifiers.html) for the supported system URIs;
 - the status (active / suspended / inactive, from a required value set);
 - the type of place (coded from the national location-types value set);
 - contact details and an address (Uzbek coded administrative divisions);
@@ -93,7 +93,7 @@ Note the leading underscore on `_name`: that is where FHIR attaches the translat
 
 #### Adding identifiers - tax ID and unit
 
-A facility carries a Soliq tax ID; a sub-unit (a branch, ward, or bed) carries a unit identifier instead. The `identifier` element is sliced by `system`, so the `system` URI is what selects each slice and must match exactly. The tax-ID slice:
+A facility carries a Soliq tax ID; a sub-unit (a branch, ward, bed, or warehouse) carries a unit identifier instead. The `identifier` element is sliced by `system`, so the `system` URI is what selects each slice and must match exactly. The tax-ID slice:
 
 ```json
 "identifier": [
