@@ -68,13 +68,13 @@ Description: "Uzbekistan Core profile for EpisodeOfCare, representing a patient'
 * managingOrganization only Reference(UZCoreOrganization)
 * period MS
 * referralRequest MS
-* referralRequest only Reference(ServiceRequest)
+* referralRequest only Reference(UZCoreServiceRequest)
 * careManager MS
   * ^short = "Care coordinator for the patient"
 * careManager only Reference(UZCorePractitioner or UZCorePractitionerRole)
 * careTeam MS
   * ^short = "Other practitioners providing care in this episode"
-* careTeam only Reference(CareTeam)
+* careTeam only Reference(UZCoreCareTeam)
 
 Instance: UZCoreEpisodeOfCare-Example
 InstanceOf: UZCoreEpisodeOfCare

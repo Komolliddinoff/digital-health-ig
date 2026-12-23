@@ -95,6 +95,13 @@ Description: """
     * ^property[=].valueBoolean = true
     * ^property[+].code = #country
     * ^property[=].valueCoding = $iso-3166#UZ
+    * #https://dhp.uz/fhir/core/sid/doc/uz/appointment "Appointment identifiers assigned when medical information systems send appointments to DHP"
+      * ^property[0].code = #country
+      * ^property[=].valueCoding = $iso-3166#UZ
+      * ^property[+].code = #naming-system
+      * ^property[=].valueString = Canonical(uzb-appointment-identifier)
+      * ^property[+].code = #notSelectable
+      * ^property[=].valueBoolean = false
     * #https://dhp.uz/fhir/core/sid/doc/uz/charge-item "ChargeItem identifiers assigned by healthcare information systems in Uzbekistan"
       * ^property[0].code = #idtype
       * ^property[=].valueCoding = $identifier-type#PLAC
@@ -168,6 +175,20 @@ Description: """
       * ^property[=].valueCoding = $iso-3166#UZ
       * ^property[+].code = #naming-system
       * ^property[=].valueString = Canonical(uzb-medication-knowledge-number)
+      * ^property[+].code = #notSelectable
+      * ^property[=].valueBoolean = false
+    * #https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sample "Sample numbers assigned by sanitary-epidemiological laboratories in Uzbekistan"
+      * ^property[0].code = #country
+      * ^property[=].valueCoding = $iso-3166#UZ
+      * ^property[+].code = #naming-system
+      * ^property[=].valueString = Canonical(uzb-sanitary-sample-number)
+      * ^property[+].code = #notSelectable
+      * ^property[=].valueBoolean = false
+    * #https://dhp.uz/fhir/core/sid/doc/uz/schedule "Schedule identifiers assigned when medical information systems send schedules to DHP"
+      * ^property[0].code = #country
+      * ^property[=].valueCoding = $iso-3166#UZ
+      * ^property[+].code = #naming-system
+      * ^property[=].valueString = Canonical(uzb-schedule-identifier)
       * ^property[+].code = #notSelectable
       * ^property[=].valueBoolean = false
 * #https://dhp.uz/fhir/core/sid/prd "Root of identifiers for products"

@@ -40,10 +40,11 @@ Description: "Uzbekistan Core CarePlan profile, used to describe how one or more
 * created MS
 
 * custodian MS
-* custodian only Reference(UZCorePatient or UZCorePractitioner or UZCorePractitionerRole or UZCoreDevice or UZCoreRelatedPerson or UZCoreOrganization or CareTeam)
+* custodian only Reference(UZCorePatient or UZCorePractitioner or UZCorePractitionerRole or UZCoreDevice or UZCoreRelatedPerson or UZCoreOrganization or UZCoreCareTeam)
 * contributor MS
-* contributor only Reference(UZCorePatient or UZCorePractitioner or UZCorePractitionerRole or UZCoreDevice or UZCoreRelatedPerson or UZCoreOrganization or CareTeam)
+* contributor only Reference(UZCorePatient or UZCorePractitioner or UZCorePractitionerRole or UZCoreDevice or UZCoreRelatedPerson or UZCoreOrganization or UZCoreCareTeam)
 * careTeam MS
+* careTeam only Reference(UZCoreCareTeam)
 
 * addresses MS
 * addresses only CodeableReference(UZCoreCondition)
@@ -53,11 +54,11 @@ Description: "Uzbekistan Core CarePlan profile, used to describe how one or more
 
 * activity MS
 * activity.performedActivity MS
-* activity.performedActivity only CodeableReference(UZCoreProcedure or UZCoreImmunization or UZCoreMedicationAdministration or UZCoreMedicationDispense or UZCoreObservation or UZCoreDiagnosticReport or UZCoreEncounter or UZCoreSupplyDelivery or NutritionIntake or Communication)
+* activity.performedActivity only CodeableReference(UZCoreProcedure or UZCoreImmunization or UZCoreMedicationAdministration or UZCoreMedicationDispense or UZCoreObservation or UZCoreDiagnosticReport or UZCoreEncounter or UZCoreSupplyDelivery or NutritionIntake or UZCoreCommunication)
 * activity.performedActivity ^short = "Event that was performed as part of this activity"
 * activity.progress MS
 * activity.plannedActivityReference MS
-* activity.plannedActivityReference only Reference(Appointment or CommunicationRequest or UZCoreDeviceRequest or UZCoreMedicationRequest or NutritionOrder or Task or UZCoreServiceRequest or VisionPrescription or RequestOrchestration or UZCoreImmunizationRecommendation or UZCoreSupplyRequest)
+* activity.plannedActivityReference only Reference(UZCoreAppointment or CommunicationRequest or UZCoreDeviceRequest or UZCoreMedicationRequest or NutritionOrder or Task or UZCoreServiceRequest or VisionPrescription or RequestOrchestration or UZCoreImmunizationRecommendation or UZCoreSupplyRequest)
 * activity.plannedActivityReference ^short = "Request for the planned activity"
 
 * note MS

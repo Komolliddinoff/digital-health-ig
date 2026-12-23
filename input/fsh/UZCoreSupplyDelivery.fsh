@@ -52,7 +52,7 @@ Description: "Uzbekistan Core SupplyDelivery profile, used to record the deliver
 * suppliedItem MS
 * suppliedItem.quantity MS
 * suppliedItem.item[x] MS
-* suppliedItem.item[x] only CodeableConcept or Reference(UZCoreMedication or Substance or UZCoreDevice or UZCoreBiologicallyDerivedProduct or NutritionProduct or InventoryItem)
+* suppliedItem.item[x] only CodeableConcept or Reference(UZCoreMedication or UZCoreSubstance or UZCoreDevice or UZCoreBiologicallyDerivedProduct or NutritionProduct or UZCoreInventoryItem)
 
 
 Instance: example-blood-product-supply-delivery
@@ -103,6 +103,10 @@ Description: "Illustrative central warehouse of a hospital, the sending location
 * status = #active
 * mode = #instance
 * name = "Central warehouse"
+* identifier[unit]
+  * type = LocationKindsCS#Warehouse "Warehouse"
+  * value = "WH-1"
+* type.coding[type] = $sct#257727001 "Warehouse"
 * managingOrganization = Reference(tashkent-diseases-hospital)
 
 

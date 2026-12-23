@@ -30,9 +30,12 @@ POST [base]/Encounter
   "resourceType": "Encounter",
   "meta": { "profile": [ "https://dhp.uz/fhir/core/StructureDefinition/uz-core-encounter" ] },
   "status": "in-progress",
-  "class": [ { "coding": [ { "code": "IMP" } ] } ],
-  "subject": { "reference": "Patient/[id]" },
-  ...
+  "class": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode", "code": "IMP" }] }],
+  "type": [{ "coding": [{
+    "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/encounter-type-cs",
+    "code": "mserv-0001-00004"
+  }] }],
+  "subject": { "reference": "Patient/[id]" }
 }
 ```
 
@@ -43,7 +46,7 @@ PUT [base]/Encounter/[id]
 If-Match: W/"3"   # oxirgi o'qishdan olingan ETag; agar shundan keyin resurs o'zgargan bo'lsa, 412 qaytariladi
 ```
 
-Qo'llab-quvvatlanadigan qidiruv parametrlarining to'liq ro'yxati [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Encounter1-19) da keltirilgan.
+Qo'llab-quvvatlanadigan qidiruv parametrlarining to'liq ro'yxati [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Encounter1-23) da keltirilgan.
 
 ### Bog'liq bo'limlar
 

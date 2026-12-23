@@ -188,7 +188,7 @@ Context: PlanDefinition
 * extension[changedBy] ^short = "Person who changed the PlanDefinition status"
 * extension[changedBy].value[x] 1..1
 * extension[changedBy].value[x] only Reference
-* extension[changedBy].valueReference only Reference(Practitioner or PractitionerRole)
+* extension[changedBy].valueReference only Reference(UZCorePractitioner or UZCorePractitionerRole)
 Extension: Trustee
 Id: trustee
 Title: "Trustee"
@@ -252,3 +252,18 @@ Context: DeviceUsage
 * . ^mapping[=].map = "Event.basedOn"
 * value[x] 1..
 * value[x] only Reference(UZCoreDeviceRequest)
+
+
+Extension: GroupMemberExclusionReason
+Id: group-member-exclusion-reason
+Title: "Group member exclusion reason"
+Description: "Reason why a member was taken out of a group, such as why a manager excluded a patient from a temporary risk group. The member is not removed from the group: `inactive` is set to `true` and `period.end` keeps the date of exclusion. FHIR R5 Group.member has no element for the reason."
+Context: Group.member
+
+* ^experimental = true
+* ^date = "2026-12-10"
+
+* value[x] 1..
+* value[x] only CodeableConcept
+* value[x] ^short = "Reason for the exclusion, as a code and text"
+* value[x] from GroupMemberExclusionReasonVS (extensible)

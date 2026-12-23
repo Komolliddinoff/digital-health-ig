@@ -15,6 +15,8 @@ GET [base]/Provenance/[id]
 ```
 GET [base]/Provenance?target=DocumentReference/[id]
 GET [base]/Provenance?target=Flag/[id]
+GET [base]/Provenance?target=Observation/[id]
+GET [base]/Provenance?encounter=Encounter/[id]
 GET [base]/Provenance?patient=Patient/[id]
 GET [base]/Provenance?patient=Patient/[id]&agent=PractitionerRole/[id]
 GET [base]/Provenance?patient=Patient/[id]&when=ge2025-01-01
@@ -23,7 +25,7 @@ GET [base]/Provenance?entity=DocumentReference/[id]
 
 To retrieve a record together with its provenance in one call, use a reverse include, for example `GET [base]/DocumentReference?_id=[id]&_revinclude=Provenance:target`.
 
-Provenance is not yet listed in the [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html); the searches above use standard FHIR R5 search parameters.
+See the [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Provenance1-57) for the full list of supported search parameters.
 
 ### Related
 

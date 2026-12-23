@@ -17,6 +17,8 @@ GET [base]/Provenance/[id]
 ```
 GET [base]/Provenance?target=DocumentReference/[id]
 GET [base]/Provenance?target=Flag/[id]
+GET [base]/Provenance?target=Observation/[id]
+GET [base]/Provenance?encounter=Encounter/[id]
 GET [base]/Provenance?patient=Patient/[id]
 GET [base]/Provenance?patient=Patient/[id]&agent=PractitionerRole/[id]
 GET [base]/Provenance?patient=Patient/[id]&when=ge2025-01-01
@@ -25,7 +27,7 @@ GET [base]/Provenance?entity=DocumentReference/[id]
 
 Yozuvni uning provenance ma'lumoti bilan birga bitta so'rovda olish uchun teskari include (reverse include) dan foydalaning, masalan `GET [base]/DocumentReference?_id=[id]&_revinclude=Provenance:target`.
 
-Provenance hali [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html) da ko'rsatilmagan; yuqoridagi so'rovlar FHIR R5 ning standart qidiruv parametrlaridan foydalanadi.
+Qo'llab-quvvatlanadigan qidiruv parametrlarining to'liq ro'yxati [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Provenance1-57) da keltirilgan.
 
 ### Aloqador
 

@@ -360,9 +360,9 @@ Usage: #definition
 * publisher = "Uzinfocom"
 * responsible = "Uzinfocom"
 * type = $identifier-type#FI "Facility ID"
-* description = "Naming system for unique identifiers assigned to location units such as branches, wards, and beds within healthcare facilities in the Uzbekistan Digital Health Platform"
+* description = "Naming system for unique identifiers assigned to location units such as branches, wards, beds, and warehouses within healthcare facilities in the Uzbekistan Digital Health Platform"
 * jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
-* usage = "Used for identifying specific units within healthcare locations, such as branches, departments, wards, and beds."
+* usage = "Used for identifying specific units within healthcare locations, such as branches, departments, wards, beds, and warehouses."
 * uniqueId.type = #uri
 * uniqueId.value = $location-unit
 * uniqueId.preferred = true
@@ -862,6 +862,24 @@ Usage: #definition
 * uniqueId[=].value = $medication-knowledge-number
 * uniqueId[=].preferred = true
 
+Instance: uzb-appointment-identifier
+InstanceOf: NamingSystem
+Description: "Appointment identifiers assigned when medical information systems send appointments to DHP"
+Usage: #definition
+* url = "https://terminology.dhp.uz/fhir/core/NamingSystem/uzb-appointment-identifier"
+* name = "UzbekistanAppointmentIdentifier"
+* status = #active
+* kind = #identifier
+* date = "2026-12-17"
+* publisher = "Uzinfocom"
+* responsible = "Ministry of Health of the Republic of Uzbekistan"
+* description = "Naming system for the identifiers of the appointments that medical information systems send to DHP. The converter that sends a source system's appointments to DHP assigns the identifier: the source system's name and the ID of the appointment in that system, so dmed-6004649 is DMED appointment 6004649. Each appointment is booked on its own, so the identifier names one appointment, not a series. The source system's name at the start keeps the identifiers of different systems apart, so an identifier is unique nationwide."
+* jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
+* usage = "Used in Appointment.identifier."
+* uniqueId[0].type = #uri
+* uniqueId[=].value = $appointment-identifier
+* uniqueId[=].preferred = true
+
 Instance: uzb-charge-item-identifier
 InstanceOf: NamingSystem
 Description: "ChargeItem identifiers used in Uzbekistan"
@@ -916,4 +934,40 @@ Usage: #definition
 * usage = "Used on the PlanDefinition and ActivityDefinition of a program and on the clinical and workflow resources created under it, repeated when a resource belongs to several programs. Programs that screen for the same condition but are run by different systems are different programs with different values. Not used on Patient, Practitioner, PractitionerRole or Organization. Every resource in a program carries the same value, so it does not replace the resource's own business identifier."
 * uniqueId[0].type = #uri
 * uniqueId[=].value = "https://dhp.uz/fhir/core/sid/prg/uz/program"
+* uniqueId[=].preferred = true
+
+Instance: uzb-sanitary-sample-number
+InstanceOf: NamingSystem
+Description: "Sample numbers assigned by sanitary-epidemiological laboratories in Uzbekistan"
+Usage: #definition
+* url = "https://terminology.dhp.uz/fhir/core/NamingSystem/uzb-sanitary-sample-number"
+* name = "UzbekistanSanitarySampleNumber"
+* status = #active
+* kind = #identifier
+* date = "2026-12-07"
+* publisher = "Uzinfocom"
+* responsible = "Ministry of Health of the Republic of Uzbekistan"
+* description = "Naming system for the sample numbers that the laboratory information system (LIS) of the sanitary-epidemiological service assigns to the samples listed in a sampling act, such as a sample of a food product. The number is the value of the sample's QR code: the ID of the sampling act, a hyphen and the sample's sequence number within the act, so 247-1 is the first sample of act 247. All sanitary-epidemiological laboratories in the country work in one LIS, which numbers sampling acts in a single sequence, so a sample number is unique nationwide and not only within one laboratory. It is not the sequence number (Dalolatnoma tartib raqami) that a laboratory gives the act when it receives it."
+* jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
+* usage = "Used in Substance.identifier for the sampled product. Sending a Substance again with the same number updates the existing resource instead of creating a new one."
+* uniqueId[0].type = #uri
+* uniqueId[=].value = $sanitary-sample-number
+* uniqueId[=].preferred = true
+
+Instance: uzb-schedule-identifier
+InstanceOf: NamingSystem
+Description: "Schedule identifiers assigned when medical information systems send schedules to DHP"
+Usage: #definition
+* url = "https://terminology.dhp.uz/fhir/core/NamingSystem/uzb-schedule-identifier"
+* name = "UzbekistanScheduleIdentifier"
+* status = #active
+* kind = #identifier
+* date = "2026-12-17"
+* publisher = "Uzinfocom"
+* responsible = "Ministry of Health of the Republic of Uzbekistan"
+* description = "Naming system for the identifiers of the schedules that medical information systems send to DHP. The converter that sends a source system's schedules to DHP assigns the identifier: the source system's name, the ID of the practitioner in that system and the day the schedule covers, so dmed-doctor-38059-20261102 is the schedule of DMED doctor 38059 for 2 November 2026. DMED sends one schedule per practitioner per day. The source system's name at the start keeps the identifiers of different systems apart, so an identifier is unique nationwide."
+* jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
+* usage = "Used in Schedule.identifier."
+* uniqueId[0].type = #uri
+* uniqueId[=].value = $schedule-identifier
 * uniqueId[=].preferred = true

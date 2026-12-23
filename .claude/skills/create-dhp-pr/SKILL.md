@@ -44,9 +44,8 @@ be renamed freely.
 
 ## Stage 2 - Read the rules
 
-Load the `uz-modelling-guidelines` skill and read `modelling-guidelines.en.md`
-(or the Russian `modelling-guidelines.md`) in full, then
-`terminology-quality-checklist.en.md`.
+Read `modelling-guidelines.en.md` (or the Russian `modelling-guidelines.md`) in
+full, then `terminology-quality-checklist.en.md`.
 
 ## Stage 3 - Apply the mechanical fixes
 
@@ -75,12 +74,13 @@ that would need invented clinical data.
 
 ## Stage 4 - Check
 
-Run the review skill's checks against `main`. Fix every confirmed hit of checks
-1-5, 10 and 13; hits of checks 6-8, 11 and 12 go on the judgement list, and
-check 9 only asks you to justify each binding:
+Run the `review-dhp-pr` skill's checks against the `origin/main` you fetched in
+stage 1. Fix every confirmed hit of checks 1-5, 10 and 13; hits of checks 6-8,
+11 and 12 go on the judgement list, and check 9 only asks you to justify each
+binding:
 
 ```bash
-.claude/skills/review-dhp-pr/scripts/pr-checks.sh
+.claude/skills/review-dhp-pr/scripts/pr-checks.sh origin/main
 ```
 
 Build the IG with `scripts/_genonce.sh`, then run the CI checks on the result:
@@ -109,11 +109,22 @@ against `main`:
 
 ```bash
 git push -u origin HEAD
-gh pr create --base main --title "<what changes, under 70 characters>" --body "<one or two sentences: what and why>"
+gh pr create --base main --title "<what changes, under 70 characters>" --body "<one or two sentences: what and why>
+
+Checked: <what was done>"
 ```
 
 Keep the description to one or two sentences. Link a related issue if there is
 one.
+
+End the description with a "Checked:" line, a sentence or two on what this
+run actually did, so the maintainer can see it on the PR: the guideline
+sections whose fixes were applied, the `pr-checks.sh` result, and the "What I
+did" note from `review-dhp-pr` if that skill was run too. Leave out the build
+and CI script results, which the PR's CI status already shows. For example:
+"Checked: applied §3 and §5.7 fixes, pr-checks.sh clean, review-dhp-pr walked
+§5.1 and §5.7 and compared the notes with Location." Name only what was done,
+and say what was skipped and why.
 
 Then tell the user what you fixed in stage 3, the judgement items you left, and
 the PR link.
